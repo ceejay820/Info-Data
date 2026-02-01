@@ -1,0 +1,170 @@
+.projects {
+    background: transparent;
+    padding-top: 2rem;
+    padding-bottom: 5rem;
+    scroll-margin-top: 100px;
+}
+
+.projects-header {
+    margin-bottom: 2rem;
+    max-width: 1400px;
+}
+
+.projects-header .section-title {
+    font-family: var(--font-poppins) !important;
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-white);
+    display: block;
+}
+
+.projects-header .section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+}
+
+.projects-header .header-line {
+    width: 60px;
+    height: 4px;
+    background: var(--primary-crimson);
+    border-radius: 2px;
+}
+
+.projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+    max-width: 1400px;
+    width: 100%;
+}
+
+.project-card {
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+    width: 100%;
+}
+
+.project-card.alt-layout {
+    flex-direction: row-reverse;
+}
+
+.project-visual {
+    flex: 1.2;
+}
+
+.project-visual img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 25px rgba(220, 20, 60, 0.15);
+    display: block;
+}
+
+.project-details {
+    flex: 1;
+}
+
+/* Meta Section (Red Line + Text) */
+.meta-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.meta-line {
+    width: 40px;
+    height: 3px;
+    background: var(--primary-crimson);
+}
+
+.project-meta {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary-crimson);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.project-name {
+    font-family: var(--font-vogue);
+    font-size: 4.5rem;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--text-white);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.project-summary {
+    font-family: var(--font-poppins);
+    font-size: 1.1rem;
+    color: var(--text-whitesmoke);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 550px;
+    font-weight: 300;
+}
+
+.project-tags {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.proj-tag {
+    background: #111111;
+    color: var(--text-white);
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Directional Reveal Animations */
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-300px);
+    transition: all 1s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(300px);
+    transition: all 1s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.reveal-left.animate,
+.reveal-right.animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+
+    .project-card,
+    .project-card.alt-layout {
+        flex-direction: column;
+        gap: 3rem;
+        text-align: left;
+    }
+
+    .project-name {
+        font-size: 3rem;
+    }
+
+    .projects-list {
+        gap: 8rem;
+    }
+}

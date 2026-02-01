@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambongan's Portfolio</title>
+
+    <!-- Google Fonts: Poppins & Bodoni Moda -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&family=Bodoni+Moda:ital,wght@1,400;1,700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header/Navigation -->
+    <nav class="navbar">
+        <a href="#hero" class="logo-btn">CEEJAY.</a>
+        <div class="nav-links">
+            <a href="#about">ABOUT ME</a>
+            <a href="#projects">PROJECTS</a>
+            <a href="#contact">CONTACTS</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-container">
+            <div class="hero-image reveal-animation">
+                <div class="image-wrapper">
+                    <img src="images/Pfp-pic.png" alt="Christian James Ambongan">
+                </div>
+            </div>
+            <div class="hero-content">
+                <span class="hero-subtitle reveal-animation">HELLO I'M</span>
+                <h1 class="hero-title reveal-animation">Christian James <span class="highlight">Ambongan</span></h1>
+                <p class="hero-description reveal-animation" id="typewriter-text"></p>
+                <div class="hero-btns reveal-animation">
+                    <a href="#contact" class="hero-btn primary">Message Me</a>
+                    <a href="#projects" class="hero-btn secondary">Check My Work</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="about">
+        <div class="about-header reveal-animation">
+            <h2 class="section-title">ABOUT<span class="highlight">ME</span></h2>
+            <p class="section-subtitle">Getting to know me, my education, and technical skills.</p>
+            <div class="header-line"></div>
+        </div>
+
+        <div class="about-grid">
+            <!-- Me Card -->
+            <div class="about-card bio-card reveal-animation" style="transition-delay: 0.1s">
+                <h3 class="card-title">Me</h3>
+                <p class="bio-text">
+                    I am a 21-year-old student and beginner developer and designer from Balulang, Cagayan de Oro City.
+                    I am learning web and application development through my studies, self-learning, and hands-on
+                    projects.
+                    <br><br>
+                    As a beginner, I focus on learning best practices and improving my technical and design skills step
+                    by step. I am driven to create simple, useful tools that make a positive difference for the people
+                    around me.
+                </p>
+            </div>
+
+            <!-- Education Card -->
+            <div class="about-card education-card reveal-animation" style="transition-delay: 0.2s">
+                <h3 class="card-title">Education Background</h3>
+                <div class="edu-timeline">
+                    <div class="edu-item active">
+                        <div class="edu-dot">
+                            <div class="dot-inner"></div>
+                        </div>
+                        <div class="edu-info">
+                            <h4 class="highlight">BS in Information Technology</h4>
+                            <p>University of Science & Technology of Southern Philippines</p>
+                            <span>2023 - Progressing</span>
+                        </div>
+                    </div>
+                    <div class="edu-item">
+                        <div class="edu-dot"></div>
+                        <div class="edu-info">
+                            <h4>General Academic Strand</h4>
+                            <p>Balulang National High School</p>
+                            <span>2021 - 2023</span>
+                        </div>
+                    </div>
+                    <div class="edu-item">
+                        <div class="edu-dot"></div>
+                        <div class="edu-info">
+                            <h4>Student</h4>
+                            <p>Balulang Elementary School</p>
+                            <span>2015 - 2021</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Programming/Library Skills Card -->
+            <div class="about-card skills-card reveal-animation" style="transition-delay: 0.3s">
+                <h3 class="card-title">Programming/Library Skills</h3>
+                <div class="skill-list">
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-name-wrap">
+                                <span class="skill-dot html"></span>
+                                <span class="skill-name">HTML</span>
+                            </div>
+                            <span class="skill-val">57%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill html" style="width: 57%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-name-wrap">
+                                <span class="skill-dot css"></span>
+                                <span class="skill-name">CSS</span>
+                            </div>
+                            <span class="skill-val">48%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill css" style="width: 48%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-name-wrap">
+                                <span class="skill-dot js"></span>
+                                <span class="skill-name">JavaScript</span>
+                            </div>
+                            <span class="skill-val">37%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill js" style="width: 37%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <div class="skill-name-wrap">
+                                <span class="skill-dot python"></span>
+                                <span class="skill-name">Python</span>
+                            </div>
+                            <span class="skill-val">43%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill python" style="width: 43%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Cards Container -->
+            <div class="mini-cards">
+                <div class="about-card mini-card reveal-animation" style="transition-delay: 0.4s">
+                    <div class="mini-icon"><i class="fas fa-desktop"></i></div>
+                    <div class="mini-content">
+                        <h4>Web Development</h4>
+                        <p>Aspiring Web Developer focused on building clean, responsive sites with HTML, CSS,
+                            JavaScript, and React.</p>
+                    </div>
+                </div>
+                <div class="about-card mini-card reveal-animation" style="transition-delay: 0.5s">
+                    <div class="mini-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="mini-content">
+                        <h4>Mobile App Development</h4>
+                        <p>Entry-level Mobile App Developer passionate about creating intuitive, user-friendly
+                            applications for iOS and Android.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="projects-header reveal-animation">
+            <h2 class="section-title">PRO<span class="highlight">JECTS</span></h2>
+            <p class="section-subtitle">Here's the projects I've currently worked on.</p>
+            <div class="header-line"></div>
+        </div>
+
+        <div class="projects-list">
+            <!-- Project 1 -->
+            <div class="project-card reveal-left">
+                <div class="project-visual">
+                    <img src="images/project2-pic.png" alt="OSA Connect">
+                </div>
+                <div class="project-details">
+                    <div class="meta-wrap">
+                        <div class="meta-line"></div>
+                        <span class="project-meta">WEB APPLICATION | 2025</span>
+                    </div>
+                    <h3 class="project-name">OSA Connect</h3>
+                    <p class="project-summary">OSA Connect is a streamlined student violation tracker and notifier that
+                        centralizes disciplinary record-keeping.</p>
+                    <div class="project-tags">
+                        <span class="proj-tag">REACT JS</span>
+                        <span class="proj-tag">NODE JS</span>
+                        <span class="proj-tag">MONGO DB</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card reveal-right alt-layout">
+                <div class="project-visual">
+                    <img src="images/project1-pic.png" alt="Cook Crate">
+                </div>
+                <div class="project-details">
+                    <div class="meta-wrap">
+                        <div class="meta-line"></div>
+                        <span class="project-meta">MOBILE APPLICATION | 2024</span>
+                    </div>
+                    <h3 class="project-name">Cook Crate</h3>
+                    <p class="project-summary">CookCrate is a user-friendly application designed to simplify meal
+                        planning through a curated collection of recipes and cooking ideas.</p>
+                    <div class="project-tags">
+                        <span class="proj-tag">FIGMA</span>
+                        <span class="proj-tag">PROTOTYPE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="contact-header bubble-in">
+            <h2 class="section-title">REACH OUT <span class="highlight">TO ME</span></h2>
+            <p class="section-subtitle">Let's connect and build something amazing together.</p>
+            <div class="header-line"></div>
+        </div>
+
+        <div class="contact-methods">
+            <!-- Left Column: FB & Gmail -->
+            <div class="contact-group">
+                <a href="https://facebook.com/christian.ambongan.3" target="_blank" class="contact-pill bubble-in"
+                    style="transition-delay: 0.05s">
+                    <div class="pill-icon-wrap">
+                        <div class="pill-icon"><i class="fab fa-facebook-f"></i></div>
+                    </div>
+                    <div class="pill-content">
+                        <h4>Facebook</h4>
+                        <p>facebook.com/christian.ambongan.3</p>
+                    </div>
+                </a>
+
+                <a href="mailto:ambongan.christianjames22@gmail.com" class="contact-pill bubble-in"
+                    style="transition-delay: 0.1s">
+                    <div class="pill-icon-wrap">
+                        <div class="pill-icon"><i class="far fa-envelope"></i></div>
+                    </div>
+                    <div class="pill-content">
+                        <h4>Email</h4>
+                        <p>ambongan.christianjames22@gmail.com</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Right Column: IG & TikTok -->
+            <div class="contact-group">
+                <a href="https://instagram.com/ceejay.am/" target="_blank" class="contact-pill bubble-in"
+                    style="transition-delay: 0.15s">
+                    <div class="pill-icon-wrap">
+                        <div class="pill-icon"><i class="fab fa-instagram"></i></div>
+                    </div>
+                    <div class="pill-content">
+                        <h4>Instagram</h4>
+                        <p>instagram.com/ceejay.am</p>
+                    </div>
+                </a>
+
+                <a href="https://www.tiktok.com/@orimasu820" target="_blank" class="contact-pill bubble-in"
+                    style="transition-delay: 0.2s">
+                    <div class="pill-icon-wrap">
+                        <div class="pill-icon"><i class="fab fa-tiktok"></i></div>
+                    </div>
+                    <div class="pill-content">
+                        <h4>TikTok</h4>
+                        <p>tiktok.com/@orimasu820</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer bubble-in">
+            <div class="footer-line"></div>
+            <p>Designed and Built by <span class="highlight">Me and AI</span> | &copy; 2025</p>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animation logic with repeating enabled
+            const animationObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    } else {
+                        // Allows animations to repeat when navigated back to the section
+                        entry.target.classList.remove('animate');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px"
+            });
+
+            // Observe all animation classes
+            document.querySelectorAll('.reveal-animation, .reveal-left, .reveal-right, .bubble-in').forEach(el => {
+                animationObserver.observe(el);
+            });
+
+            // Typewriter Effect Logic For the Hero Section
+            const typewriterElement = document.getElementById('typewriter-text');
+            const textToType = "A Beginner Developer & Designer, Focused on simplicity, usability, and continuous learning.";
+            let typeTimeout;
+
+            function typeWriter(element, text, speed = 40) {
+                element.innerHTML = '';
+                let i = 0;
+                function type() {
+                    if (i < text.length) {
+                        element.innerHTML += text.charAt(i);
+                        i++;
+                        typeTimeout = setTimeout(type, speed);
+                    }
+                }
+                type();
+            }
+
+            // Sync typewriter with observer
+            const heroObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && entry.target.id === 'typewriter-text') {
+                        clearTimeout(typeTimeout);
+                        setTimeout(() => typeWriter(entry.target, textToType), 500);
+                    } else if (!entry.isIntersecting && entry.target.id === 'typewriter-text') {
+                        clearTimeout(typeTimeout);
+                        entry.target.innerHTML = '';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            if (typewriterElement) heroObserver.observe(typewriterElement);
+
+            // Smooth scroll with Logo handling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
