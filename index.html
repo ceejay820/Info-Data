@@ -62,7 +62,8 @@
             <div class="about-card bio-card reveal-animation" style="transition-delay: 0.1s">
                 <h3 class="card-title">Me</h3>
                 <p class="bio-text">
-                    I am a 21-year-old student and beginner developer and designer from Balulang, Cagayan de Oro City.
+                    I am a 21-year-old student, 3rd Year IT student, beginner developer and designer from Balulang,
+                    Cagayan de Oro City.
                     I am learning web and application development through my studies, self-learning, and hands-on
                     projects.
                     <br><br>
@@ -245,8 +246,9 @@
         <div class="contact-methods">
             <!-- Left Column: FB & Gmail -->
             <div class="contact-group">
-                <a href="https://facebook.com/christian.ambongan.3" target="_blank" class="contact-pill bubble-in"
-                    style="transition-delay: 0.05s">
+                <!-- <a href="https://facebook.com/christian.ambongan.3" target="_blank" class="contact-pill bubble-in"
+                    style="transition-delay: 0.05s"> -->
+                <div class="contact-pill bubble-in" style="transition-delay: 0.05s">
                     <div class="pill-icon-wrap">
                         <div class="pill-icon"><i class="fab fa-facebook-f"></i></div>
                     </div>
@@ -254,10 +256,12 @@
                         <h4>Facebook</h4>
                         <p>facebook.com/christian.ambongan.3</p>
                     </div>
-                </a>
+                </div>
+                <!-- </a> -->
 
-                <a href="mailto:ambongan.christianjames22@gmail.com" class="contact-pill bubble-in"
-                    style="transition-delay: 0.1s">
+                <!-- <a href="mailto:ambongan.christianjames22@gmail.com" class="contact-pill bubble-in"
+                    style="transition-delay: 0.1s"> -->
+                <div class="contact-pill bubble-in" style="transition-delay: 0.1s">
                     <div class="pill-icon-wrap">
                         <div class="pill-icon"><i class="far fa-envelope"></i></div>
                     </div>
@@ -265,13 +269,15 @@
                         <h4>Email</h4>
                         <p>ambongan.christianjames22@gmail.com</p>
                     </div>
-                </a>
+                </div>
+                <!-- </a> -->
             </div>
 
             <!-- Right Column: IG & TikTok -->
             <div class="contact-group">
-                <a href="https://instagram.com/ceejay.am/" target="_blank" class="contact-pill bubble-in"
-                    style="transition-delay: 0.15s">
+                <!-- <a href="https://instagram.com/ceejay.am/" target="_blank" class="contact-pill bubble-in"
+                    style="transition-delay: 0.15s"> -->
+                <div class="contact-pill bubble-in" style="transition-delay: 0.15s">
                     <div class="pill-icon-wrap">
                         <div class="pill-icon"><i class="fab fa-instagram"></i></div>
                     </div>
@@ -279,10 +285,12 @@
                         <h4>Instagram</h4>
                         <p>instagram.com/ceejay.am</p>
                     </div>
-                </a>
+                </div>
+                <!-- </a> -->
 
-                <a href="https://www.tiktok.com/@orimasu820" target="_blank" class="contact-pill bubble-in"
-                    style="transition-delay: 0.2s">
+                <!-- <a href="https://www.tiktok.com/@orimasu820" target="_blank" class="contact-pill bubble-in"
+                    style="transition-delay: 0.2s"> -->
+                <div class="contact-pill bubble-in" style="transition-delay: 0.2s">
                     <div class="pill-icon-wrap">
                         <div class="pill-icon"><i class="fab fa-tiktok"></i></div>
                     </div>
@@ -290,7 +298,8 @@
                         <h4>TikTok</h4>
                         <p>tiktok.com/@orimasu820</p>
                     </div>
-                </a>
+                </div>
+                <!-- </a> -->
             </div>
         </div>
 
@@ -299,6 +308,28 @@
             <p>Designed and Built by <span class="highlight">Me and AI</span> | &copy; 2025</p>
         </div>
     </section>
+
+    <!-- Floating Navigation Button (AssistiveTouch-style) -->
+    <div class="fab-container" id="fab">
+        <button class="fab-toggle" aria-label="Navigation menu">
+            <i class="fas fa-bars"></i>
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="fab-menu">
+            <a href="#hero" class="fab-item" data-tooltip="Home">
+                <i class="fas fa-home"></i>
+            </a>
+            <a href="#about" class="fab-item" data-tooltip="About">
+                <i class="fas fa-user"></i>
+            </a>
+            <a href="#projects" class="fab-item" data-tooltip="Projects">
+                <i class="fas fa-folder-open"></i>
+            </a>
+            <a href="#contact" class="fab-item" data-tooltip="Contact">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -369,6 +400,97 @@
                 });
             });
         });
+
+        // Floating Action Button — Draggable + Toggle
+        (() => {
+            const fab = document.getElementById('fab');
+            if (!fab) return;
+            const toggle = fab.querySelector('.fab-toggle');
+            const menu = fab.querySelector('.fab-menu');
+            let isDragging = false, wasDragged = false;
+            let startX, startY, startLeft, startTop;
+            const EDGE_PAD = 10;
+            const BTN_SIZE = 52;
+
+            // Position: top-right by default (better for downward expansion)
+            fab.style.right = 'auto';
+            fab.style.bottom = 'auto';
+            fab.style.left = (window.innerWidth - BTN_SIZE - EDGE_PAD) + 'px';
+            fab.style.top = (EDGE_PAD + 20) + 'px';
+
+            function clamp(val, min, max) { return Math.max(min, Math.min(max, val)); }
+
+            function onStart(e) {
+                isDragging = true;
+                wasDragged = false;
+                fab.classList.remove('open');
+                const touch = e.touches ? e.touches[0] : e;
+                const rect = fab.getBoundingClientRect();
+                startX = touch.clientX;
+                startY = touch.clientY;
+                startLeft = rect.left;
+                startTop = rect.top;
+                fab.style.transition = 'none';
+            }
+
+            function onMove(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+                const touch = e.touches ? e.touches[0] : e;
+                const dx = touch.clientX - startX;
+                const dy = touch.clientY - startY;
+                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) wasDragged = true;
+                let newLeft = clamp(startLeft + dx, EDGE_PAD, window.innerWidth - BTN_SIZE - EDGE_PAD);
+                let newTop = clamp(startTop + dy, EDGE_PAD, window.innerHeight - BTN_SIZE - EDGE_PAD);
+                fab.style.left = newLeft + 'px';
+                fab.style.top = newTop + 'px';
+            }
+
+            function onEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+                const rect = fab.getBoundingClientRect();
+                const midX = rect.left + BTN_SIZE / 2;
+                // Snap to nearest horizontal edge
+                fab.style.transition = 'left 0.3s ease, top 0.3s ease';
+                if (midX < window.innerWidth / 2) {
+                    fab.style.left = EDGE_PAD + 'px';
+                } else {
+                    fab.style.left = (window.innerWidth - BTN_SIZE - EDGE_PAD) + 'px';
+                }
+                // Clamp vertical so it never sits off-screen
+                let top = clamp(rect.top, EDGE_PAD, window.innerHeight - BTN_SIZE - EDGE_PAD);
+                fab.style.top = top + 'px';
+            }
+
+            // Mouse events
+            toggle.addEventListener('mousedown', onStart);
+            document.addEventListener('mousemove', onMove);
+            document.addEventListener('mouseup', onEnd);
+            // Touch events
+            toggle.addEventListener('touchstart', onStart, { passive: true });
+            document.addEventListener('touchmove', onMove, { passive: false });
+            document.addEventListener('touchend', onEnd);
+
+            // Toggle menu (only if not dragged)
+            toggle.addEventListener('click', (e) => {
+                if (wasDragged) { wasDragged = false; return; }
+                fab.classList.toggle('open');
+            });
+
+            // Close menu when a nav item is clicked
+            fab.querySelectorAll('.fab-item').forEach(item => {
+                item.addEventListener('click', () => fab.classList.remove('open'));
+            });
+
+            // Keep clamped on resize
+            window.addEventListener('resize', () => {
+                let left = clamp(parseInt(fab.style.left), EDGE_PAD, window.innerWidth - BTN_SIZE - EDGE_PAD);
+                let top = clamp(parseInt(fab.style.top), EDGE_PAD, window.innerHeight - BTN_SIZE - EDGE_PAD);
+                fab.style.left = left + 'px';
+                fab.style.top = top + 'px';
+            });
+        })();
     </script>
 </body>
 

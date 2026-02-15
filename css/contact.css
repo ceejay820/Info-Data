@@ -92,6 +92,7 @@
     font-size: 0.95rem;
     color: #666666;
     font-weight: 400;
+    overflow-wrap: break-word;
 }
 
 /* Bubble In Animation */
@@ -143,24 +144,46 @@
         flex-direction: column;
         gap: 1.2rem;
     }
+
+    .contact-header .section-title {
+        font-size: 2.2rem;
+    }
 }
 
 @media (max-width: 600px) {
+    .contact {
+        padding: 4rem 5% 3rem 5%;
+    }
+
+    .contact-header .section-title {
+        font-size: 1.8rem;
+    }
+
+    .contact-header .section-subtitle {
+        font-size: 0.95rem;
+    }
+
     .contact-pill {
-        padding: 1.2rem 1.8rem;
-        gap: 1.5rem;
+        padding: 1rem 1.2rem;
+        gap: 1rem;
+        border-radius: 20px;
     }
 
     .pill-icon-wrap {
-        width: 50px;
-        height: 50px;
+        width: 45px;
+        height: 45px;
+    }
+
+    .pill-icon {
+        font-size: 1.2rem;
     }
 
     .pill-content h4 {
-        font-size: 1.1rem;
+        font-size: 1rem;
     }
 
     .pill-content p {
-        font-size: 0.85rem;
+        font-size: 0.8rem;
+        word-break: break-all;
     }
 }

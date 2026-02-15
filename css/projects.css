@@ -168,3 +168,46 @@
         gap: 8rem;
     }
 }
+
+@media (max-width: 600px) {
+    .projects {
+        padding-top: 1rem;
+        padding-bottom: 3rem;
+    }
+
+    .projects-header .section-title {
+        font-size: 2rem;
+    }
+
+    .projects-header .section-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .project-name {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .project-meta {
+        font-size: 0.8rem;
+    }
+
+    .project-summary {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .projects-list {
+        gap: 5rem;
+    }
+
+    .project-card,
+    .project-card.alt-layout {
+        gap: 2rem;
+    }
+
+    .proj-tag {
+        padding: 0.4rem 0.9rem;
+        font-size: 0.7rem;
+    }
+}
