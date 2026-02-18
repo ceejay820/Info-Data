@@ -3,6 +3,7 @@
     padding-top: 4rem;
     padding-bottom: 8rem;
     scroll-margin-top: 100px;
+    overflow-x: hidden;
 }
 
 .about-header {

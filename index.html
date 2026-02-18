@@ -23,10 +23,15 @@
     <nav class="navbar">
         <a href="#hero" class="logo-btn">CEEJAY.</a>
         <div class="nav-links">
-            <a href="#about">ABOUT ME</a>
-            <a href="#projects">PROJECTS</a>
-            <a href="#contact">CONTACTS</a>
+            <a href="#hero" title="Home"><i class="fas fa-home"></i> <span>HOME</span></a>
+            <a href="#about" title="About"><i class="fas fa-user"></i> <span>ABOUT</span></a>
+            <a href="#projects" title="Projects"><i class="fas fa-folder-open"></i> <span>PROJECTS</span></a>
+            <a href="#contact" title="Contacts"><i class="fas fa-envelope"></i> <span>CONTACTS</span></a>
         </div>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+            <i class="fas fa-times"></i>
+        </button>
     </nav>
 
     <!-- Hero Section -->
@@ -309,27 +314,6 @@
         </div>
     </section>
 
-    <!-- Floating Navigation Button (AssistiveTouch-style) -->
-    <div class="fab-container" id="fab">
-        <button class="fab-toggle" aria-label="Navigation menu">
-            <i class="fas fa-bars"></i>
-            <i class="fas fa-times"></i>
-        </button>
-        <div class="fab-menu">
-            <a href="#hero" class="fab-item" data-tooltip="Home">
-                <i class="fas fa-home"></i>
-            </a>
-            <a href="#about" class="fab-item" data-tooltip="About">
-                <i class="fas fa-user"></i>
-            </a>
-            <a href="#projects" class="fab-item" data-tooltip="Projects">
-                <i class="fas fa-folder-open"></i>
-            </a>
-            <a href="#contact" class="fab-item" data-tooltip="Contact">
-                <i class="fas fa-envelope"></i>
-            </a>
-        </div>
-    </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -401,94 +385,33 @@
             });
         });
 
-        // Floating Action Button — Draggable + Toggle
+        // Mobile Menu Toggle logic
         (() => {
-            const fab = document.getElementById('fab');
-            if (!fab) return;
-            const toggle = fab.querySelector('.fab-toggle');
-            const menu = fab.querySelector('.fab-menu');
-            let isDragging = false, wasDragged = false;
-            let startX, startY, startLeft, startTop;
-            const EDGE_PAD = 10;
-            const BTN_SIZE = 52;
+            const menuToggle = document.getElementById('menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            const navbar = document.querySelector('.navbar');
 
-            // Position: top-right by default (better for downward expansion)
-            fab.style.right = 'auto';
-            fab.style.bottom = 'auto';
-            fab.style.left = (window.innerWidth - BTN_SIZE - EDGE_PAD) + 'px';
-            fab.style.top = (EDGE_PAD + 20) + 'px';
+            if (!menuToggle || !navLinks) return;
 
-            function clamp(val, min, max) { return Math.max(min, Math.min(max, val)); }
+            menuToggle.addEventListener('click', () => {
+                navbar.classList.toggle('menu-open');
+                navLinks.classList.toggle('active');
+            });
 
-            function onStart(e) {
-                isDragging = true;
-                wasDragged = false;
-                fab.classList.remove('open');
-                const touch = e.touches ? e.touches[0] : e;
-                const rect = fab.getBoundingClientRect();
-                startX = touch.clientX;
-                startY = touch.clientY;
-                startLeft = rect.left;
-                startTop = rect.top;
-                fab.style.transition = 'none';
-            }
+            // Close menu when clicking a link
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navbar.classList.remove('menu-open');
+                    navLinks.classList.remove('active');
+                });
+            });
 
-            function onMove(e) {
-                if (!isDragging) return;
-                e.preventDefault();
-                const touch = e.touches ? e.touches[0] : e;
-                const dx = touch.clientX - startX;
-                const dy = touch.clientY - startY;
-                if (Math.abs(dx) > 4 || Math.abs(dy) > 4) wasDragged = true;
-                let newLeft = clamp(startLeft + dx, EDGE_PAD, window.innerWidth - BTN_SIZE - EDGE_PAD);
-                let newTop = clamp(startTop + dy, EDGE_PAD, window.innerHeight - BTN_SIZE - EDGE_PAD);
-                fab.style.left = newLeft + 'px';
-                fab.style.top = newTop + 'px';
-            }
-
-            function onEnd() {
-                if (!isDragging) return;
-                isDragging = false;
-                const rect = fab.getBoundingClientRect();
-                const midX = rect.left + BTN_SIZE / 2;
-                // Snap to nearest horizontal edge
-                fab.style.transition = 'left 0.3s ease, top 0.3s ease';
-                if (midX < window.innerWidth / 2) {
-                    fab.style.left = EDGE_PAD + 'px';
-                } else {
-                    fab.style.left = (window.innerWidth - BTN_SIZE - EDGE_PAD) + 'px';
+            // Close menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!navbar.contains(e.target) && navLinks.classList.contains('active')) {
+                    navbar.classList.remove('menu-open');
+                    navLinks.classList.remove('active');
                 }
-                // Clamp vertical so it never sits off-screen
-                let top = clamp(rect.top, EDGE_PAD, window.innerHeight - BTN_SIZE - EDGE_PAD);
-                fab.style.top = top + 'px';
-            }
-
-            // Mouse events
-            toggle.addEventListener('mousedown', onStart);
-            document.addEventListener('mousemove', onMove);
-            document.addEventListener('mouseup', onEnd);
-            // Touch events
-            toggle.addEventListener('touchstart', onStart, { passive: true });
-            document.addEventListener('touchmove', onMove, { passive: false });
-            document.addEventListener('touchend', onEnd);
-
-            // Toggle menu (only if not dragged)
-            toggle.addEventListener('click', (e) => {
-                if (wasDragged) { wasDragged = false; return; }
-                fab.classList.toggle('open');
-            });
-
-            // Close menu when a nav item is clicked
-            fab.querySelectorAll('.fab-item').forEach(item => {
-                item.addEventListener('click', () => fab.classList.remove('open'));
-            });
-
-            // Keep clamped on resize
-            window.addEventListener('resize', () => {
-                let left = clamp(parseInt(fab.style.left), EDGE_PAD, window.innerWidth - BTN_SIZE - EDGE_PAD);
-                let top = clamp(parseInt(fab.style.top), EDGE_PAD, window.innerHeight - BTN_SIZE - EDGE_PAD);
-                fab.style.left = left + 'px';
-                fab.style.top = top + 'px';
             });
         })();
     </script>
